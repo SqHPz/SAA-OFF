@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <title>SAA OFF | お問い合わせ</title>
+  <style>
+    :root{--blue:#2563eb;--blue-dark:#1d4ed8;--ink:#172033;--muted:#667085;--line:#e5eaf2;--bg:#f7f9fc;--white:#fff;--shadow:0 18px 55px rgba(26,42,74,.09)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.65}
+    a{color:inherit}.wrap{width:min(100% - 36px,1040px);margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-weight:850;letter-spacing:.13em;font-size:19px;text-decoration:none}.brand span{color:var(--blue)}.toplink{font-size:13px;color:var(--muted);text-decoration:none}
+    .hero{padding:66px 0 35px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.18em}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}h1{font-size:clamp(36px,6vw,54px);line-height:1.12;letter-spacing:-.045em;margin:15px 0 12px}
+    .hero p{margin:0;color:var(--muted);font-size:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(22px,5vw,42px);max-width:720px;margin:0 auto 70px}
+    .cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:28px}.cardhead h2{font-size:19px;margin:0 0 4px}.cardhead p{margin:0;color:var(--muted);font-size:12px}
+    .required-note{font-size:11px;color:var(--muted);white-space:nowrap}.field{margin:0 0 20px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}.req{color:#e5484d;margin-left:4px}
+    input,select,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:13px 14px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none;transition:border .15s,box-shadow .15s}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.11)}textarea{min-height:165px;resize:vertical}
+    input::placeholder,textarea::placeholder{color:#a0a9b8}.hint{font-size:11px;color:var(--muted);margin-top:6px}
+    .submit{width:100%;border:0;border-radius:11px;background:var(--blue);color:white;padding:15px 20px;font-size:14px;font-weight:800;cursor:pointer;transition:background .15s,transform .15s}
+    .submit:hover{background:var(--blue-dark);transform:translateY(-1px)}.submit:disabled{opacity:.6;cursor:wait;transform:none}
+    .status{display:none;margin:18px 0 0;padding:13px 15px;border-radius:10px;font-size:13px}.status.show{display:block}.status.ok{background:#ecfdf3;color:#067647}.status.err{background:#fff1f1;color:#b42318}
+    .privacy{font-size:11px;color:var(--muted);text-align:center;margin:17px 0 0}.footer{border-top:1px solid var(--line);padding:24px 0 35px;text-align:center;color:#98a2b3;font-size:11px}
+    .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+    @media(max-width:600px){.hero{padding:48px 0 28px}.topbar{height:66px}.card{margin-bottom:48px}.cardhead{display:block}.required-note{display:block;margin-top:8px}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="./">SAA <span>OFF</span></a>
+    <a class="toplink" href="#contact">お問い合わせ</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="dot"></span> CONTACT SUPPORT</div>
+      <h1>お問い合わせ</h1>
+      <p>ご質問・ご相談など、お気軽にお問い合わせください。</p>
+    </section>
+
+    <section class="card" id="contact">
+      <div class="cardhead">
+        <div><h2>お問い合わせフォーム</h2><p>内容を確認のうえ、担当者よりご連絡いたします。</p></div>
+        <span class="required-note"><span class="req">*</span> 必須項目</span>
+      </div>
+
+      <form id="contactForm">
+        <div class="field">
+          <label for="name">お名前<span class="req">*</span></label>
+          <input id="name" name="name" maxlength="80" autocomplete="name" placeholder="例：山田 太郎" required>
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス<span class="req">*</span></label>
+          <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="example@email.com" required>
+        </div>
+        <div class="field">
+          <label for="category">お問い合わせ種類<span class="req">*</span></label>
+          <select id="category" name="category" required>
+            <option value="">選択してください</option>
+            <option>サービスについて</option><option>不具合・トラブル</option><option>ご意見・ご要望</option><option>その他</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">お問い合わせ内容<span class="req">*</span></label>
+          <textarea id="message" name="message" maxlength="5000" placeholder="お問い合わせ内容をご入力ください。" required></textarea>
+          <div class="hint">5,000文字以内で入力してください。</div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="website">この欄は入力しないでください</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="submit" id="submitBtn" type="submit">送信する <span aria-hidden="true">→</span></button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <p class="privacy">送信された情報は、お問い合わせへの対応にのみ使用します。<br>※spamと判断された場合は受付をブロックする可能性があります</p>
+      </form>
+    </section>
+  </main>
+  <footer class="footer">© <span id="year"></span> SAA OFF. All rights reserved.</footer>
+
+  <!-- Google Apps Script のウェブアプリURLに置き換えてください -->
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUiwvctHdEqsnUHUoepm7andGjqynaVkJj4gGmCnTtsl3W2Rs5_vh8TPfZtYUoOV4h/exec";
+    const form = document.getElementById("contactForm");
+    const button = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("status");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = "status show " + type;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      if (SCRIPT_URL.startsWith("ここに")) {
+        showStatus("設定が未完了です。管理者にGoogle Apps ScriptのURL設定を依頼してください。", "err");
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "送信しています…";
+      statusBox.className = "status";
+
+      const data = new FormData(form);
+      const payload = new URLSearchParams();
+      for (const [key, value] of data.entries()) payload.append(key, value);
+
+      // GASへのクロスオリジンPOSTは応答本文をブラウザから読めない場合があるため、
+      // no-corsで送信し、通信完了後に受付メッセージを表示します。
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: payload.toString()
+      }).then(() => {
+        form.reset();
+        showStatus("送信を受け付けました。お問い合わせありがとうございます。", "ok");
+      }).catch(() => {
+        showStatus("送信に失敗しました。通信環境を確認して、もう一度お試しください。", "err");
+      }).finally(() => {
+        button.disabled = false;
+        button.innerHTML = '送信する <span aria-hidden="true">→</span>';
+      });
+    });
+  </script>
+</body>
+</html>

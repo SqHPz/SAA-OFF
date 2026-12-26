@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAA OFF | 管理者</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font-family:Arial,"Noto Sans JP",sans-serif}.wrap{max-width:1100px;margin:auto;padding:28px 18px}.head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.brand{font-weight:900;letter-spacing:.12em}.brand span{color:#2563eb}h1{font-size:25px;margin:0}.muted{color:#667085;font-size:13px}.panel{background:white;border:1px solid #e5eaf2;border-radius:15px;padding:22px;box-shadow:0 10px 35px #1a2a4a0b;margin-bottom:18px}input{padding:12px;border:1px solid #dce3ed;border-radius:9px;font-size:14px;width:100%;max-width:420px}button{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}button:disabled{opacity:.6}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.message{margin-top:12px;font-size:13px;color:#b42318}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:850px;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid #edf0f5;vertical-align:top}th{background:#f8faff;color:#475467}td.msg{white-space:pre-wrap;min-width:240px;max-width:380px;overflow-wrap:anywhere}.count{font-weight:700;margin-bottom:12px}.hidden{display:none}@media(max-width:600px){.head{align-items:flex-start;flex-direction:column}.panel{padding:16px}}
+</style></head>
+<body><main class="wrap">
+<header class="head"><div class="brand">SAA <span>OFF</span></div><div class="muted">ADMIN CONSOLE</div></header>
+<section class="panel" id="login">
+<h1>管理者ログイン</h1><p class="muted">管理者パスワードを入力してください。</p>
+<div class="row"><input id="password" type="password" autocomplete="current-password" placeholder="管理者パスワード"><button id="loginBtn">ログイン</button></div>
+<div id="loginMsg" class="message"></div>
+</section>
+<section class="panel hidden" id="dashboard">
+<div class="row" style="justify-content:space-between"><div><h1>お問い合わせ一覧</h1><p class="muted">新しいお問い合わせから最大300件を表示します。</p></div><button id="reload">再読み込み</button></div>
+<div id="resultMsg" class="message"></div><div class="count" id="count"></div>
+<div class="tablewrap"><table><thead><tr><th>受付日時</th><th>受付番号</th><th>お名前</th><th>メールアドレス</th><th>種類</th><th>お問い合わせ内容</th><th>状態</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+</main>
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxUiwvctHdEqsnUHUoepm7andGjqynaVkJj4gGmCnTtsl3W2Rs5_vh8TPfZtYUoOV4h/exec";
+let adminKey = "";
+function loadItems(){
+  const msg=document.getElementById("resultMsg");msg.textContent="読み込み中…";
+  const callback="saaCallback";
+  const old=document.getElementById("jsonpScript");if(old)old.remove();
+  window[callback]=function(data){
+    delete window[callback];
+    if(!data.ok){msg.textContent=data.error||"取得に失敗しました。";return;}
+    const body=document.getElementById("tbody");body.replaceChildren();
+    data.items.forEach(item=>{
+      const tr=document.createElement("tr");
+      [item.date,item.id,item.name,item.email,item.category,item.message,item.status].forEach((value,index)=>{
+        const td=document.createElement("td");td.textContent=value||"";
+        if(index===5)td.className="msg";
+        tr.appendChild(td);
+      });body.appendChild(tr);
+    });
+    document.getElementById("count").textContent="表示件数："+data.items.length+"件";
+    msg.textContent="";
+  };
+  const script=document.createElement("script");script.id="jsonpScript";
+  script.onerror=()=>{msg.textContent="接続できません。URLとデプロイ設定を確認してください。"};
+  script.src=ENDPOINT+"?action=list&key="+encodeURIComponent(adminKey)+"&callback="+callback+"&_="+Date.now();
+  document.body.appendChild(script);
+}
+document.getElementById("loginBtn").addEventListener("click",()=>{
+  if(ENDPOINT.startsWith("ここに")){document.getElementById("loginMsg").textContent="Apps Script URLが未設定です。";return;}
+  adminKey=document.getElementById("password").value;
+  document.getElementById("loginBtn").disabled=true;
+  loadItems();
+  // JSONP応答後、ログイン可否を判定
+  const check=setInterval(()=>{
+    const msg=document.getElementById("resultMsg");
+    if(msg.textContent!=="読み込み中…"){
+      clearInterval(check);document.getElementById("loginBtn").disabled=false;
+      if(!msg.textContent){document.getElementById("login").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");}
+      else{document.getElementById("loginMsg").textContent=msg.textContent;adminKey="";}
+    }
+  },150);
+});
+document.getElementById("reload").addEventListener("click",loadItems);
+document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("loginBtn").click()});
+</script></body></html>
